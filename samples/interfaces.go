@@ -47,6 +47,8 @@ func (e InterfacesType) Run() {
 	// > is possible to do this
 	// `any` is same as `interface{}`
 	// `any` is a very "dynamic type"
+	// A any type has that structure
+	// any = (dynamic type, data)
 
 	var whatIsType2 any = func() {}
 	var a int = 1

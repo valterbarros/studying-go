@@ -19,6 +19,8 @@
     * A low level documentation about each go package 
   * [Tutorial: Developing a RESTful API with Go and Gin](https://go.dev/doc/tutorial/web-service-gin)
     - Creating a restful api
+  * [The Go Programming Language Specification](https://go.dev/ref/spec)
+    * Go specs
 
 * [Go blog](https://go.dev/blog/)
   * Go official blog with cool material about go

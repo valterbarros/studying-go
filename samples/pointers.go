@@ -36,4 +36,11 @@ func (p PointersType) Run() {
 	strMap := make(map[string]*int)
 	integ := 1
 	strMap["string"] = &integ
+
+	// ### Using the new word to return a pointer to a var
+
+	// returns a pointer to 0 value
+	n := new(int)
+
+	fmt.Println("pointer of n: ", n)
 }

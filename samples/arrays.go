@@ -53,6 +53,9 @@ func (e ArrayType) Run() {
 	// it basically put 0 in 1 and 1 in 0
 	slice3[0], slice3[1] = slice3[1], slice3[0]
 	fmt.Println("slice3: ", slice3)
+	// if array is created with index it created empty spaces
+	arrayZeros := [...]int{1, 2, 5: 1, 50}
+	fmt.Println("arrayZeros", arrayZeros)
 
 	// it is possible to get a slice of array range
 	array2 := [...]int{1, 2, 3, 4, 5} // ... is for "dynamic" array but not appendable
