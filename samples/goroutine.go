@@ -73,35 +73,6 @@ func (e GoroutineType) Run() {
 
 	fmt.Println("after c6 no block")
 
-	// ### Close channel
-
-	// It is possible to close the channel manually
-	// It is important when the receiver needs to know when its channel is closed
-	// or when channel is used on for range
-	c3 := make(chan int)
-
-	go func() {
-		for i := range 5 {
-			c3 <- i
-		}
-
-		close(c3)
-	}()
-
-	for v := range c3 {
-		fmt.Println("value is: ", v)
-	}
-
-	_, ok := <-c3
-	fmt.Println("is channel open?", ok)
-
-	// ### The select
-	c4 := make(chan int)
-	select {
-	case c4 <- 1:
-		fmt.Println("c4")
-	}
-
 	// ### Readonly channels and Writeonly channel
 	// It is possible to create readonly e writeonly channels
 

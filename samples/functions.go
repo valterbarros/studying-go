@@ -1,6 +1,8 @@
 package samples
 
-import "fmt"
+import (
+	"fmt"
+)
 
 // begin
 func testingDefer() int {

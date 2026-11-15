@@ -9,6 +9,19 @@ go mod tidy
 ```
 
 ```bash
+# testing
+
+# Can run at root of project and that would run all tests
+go test -v ./...
+
+# coverage
+go test --cover
+
+# generate go cover file
+go test -v --coverprofile cobertura.txt
+```
+
+```bash
 // Build app and send to go root folder
 
 go install
