@@ -7,8 +7,6 @@ import (
 	"testing"
 )
 
-// TODO: read https://go.dev/blog/slices
-
 func TestUsingRepeat(t *testing.T) {
 	t.Run("should repeat 3 times a slice", func(t *testing.T) {
 		nums := []int{0, 1, 2, 3, 4, 5}
@@ -20,7 +18,7 @@ func TestUsingRepeat(t *testing.T) {
 		fmt.Println("len(nums)", len(nums), size, size*3)
 
 		if size*3 != len(nums) {
-			t.Error("should be equal")
+			t.Error("the size should grow 3 times")
 		}
 	})
 
@@ -28,7 +26,7 @@ func TestUsingRepeat(t *testing.T) {
 		nums := slices.Repeat([]byte{' '}, 20)
 
 		if len(nums) != 20 {
-			t.Error("should be equal")
+			t.Error("the size should grow 20 times")
 		}
 	})
 }
@@ -46,7 +44,7 @@ func TestUsingCompact(t *testing.T) {
 
 	// Keeps same capacity
 	if cap(nums) != size {
-		t.Error("should be different")
+		t.Error("should decrease the array size since duplicated was removed")
 	}
 }
 
@@ -56,10 +54,8 @@ func TestUsingConcat(t *testing.T) {
 
 	merged := slices.Concat(nums, nums2)
 
-	fmt.Println("merged", merged, cap(merged))
-
 	if len(merged) != len(nums)+len(nums2) {
-		t.Error("should be different")
+		t.Error("the merged should have len summed")
 	}
 }
 
@@ -68,7 +64,7 @@ func TestUsingInsert(t *testing.T) {
 	nums = slices.Insert(nums, 1, 10)
 
 	if nums[1] != 10 {
-		t.Error("should be equal")
+		t.Error("the 1 element should me moved")
 	}
 }
 
@@ -80,7 +76,7 @@ func TestUsingReplace(t *testing.T) {
 		chars = slices.Replace(chars, 2, 3, 'z', 'x')
 
 		if chars[2] != 'z' {
-			t.Error("should be equal")
+			t.Error("should have inserted the z element")
 		}
 	})
 
@@ -91,7 +87,7 @@ func TestUsingReplace(t *testing.T) {
 		nums = slices.Replace(nums, 2, 2, 3, 4)
 
 		if nums[2] != 'z' {
-			t.Error("should be equal")
+			t.Error("should have inserted the z element")
 		}
 	})
 }
@@ -101,15 +97,13 @@ func TestUsingClone(t *testing.T) {
 
 	chars2 := slices.Clone(chars)
 
-	fmt.Println("chars2", chars2, chars)
-
 	if chars[1] != chars2[1] {
-		t.Error("should be different")
+		t.Error("should be different because element 1 was moved")
 	}
 
 	// not same reference and underline array
 	if &chars[1] == &chars2[1] {
-		t.Error("should be equal")
+		t.Error("element 1 is equal but as is a new array pointers are different")
 	}
 }
 
@@ -118,10 +112,8 @@ func TestUsingClear(t *testing.T) {
 	// len = 2, cap == len(chars)
 	clear(chars[1:3])
 
-	fmt.Println("chars", chars, cap(chars), len(chars))
-
 	if chars[1] != 0 {
-		t.Error("should be cleared")
+		t.Error("the 1 element should be removed")
 	}
 }
 
@@ -131,12 +123,11 @@ func TestUsingClip(t *testing.T) {
 	chars = chars[2:4]
 
 	size := cap(chars)
-	fmt.Println("chars", cap(chars))
 
 	chars = slices.Clip(chars)
 
 	if size == cap(chars) {
-		t.Error("should be different", size)
+		t.Error("the cap was removed with Clip", size)
 	}
 }
 
@@ -248,7 +239,7 @@ func TestUsingSubSlice(t *testing.T) {
 		chars[0] = 'z'
 
 		if &chars[0] == &chars2[0] {
-			t.Error("should be equal")
+			t.Error("as underlyne array was created pointers should be different")
 		}
 	})
 }
@@ -265,7 +256,7 @@ func TestUsingCopy(t *testing.T) {
 		copy(chars[1:], chars)
 
 		if size == len(chars) {
-			t.Error("The size is equal")
+			t.Error("The copy should grow the slice")
 		}
 	})
 }
