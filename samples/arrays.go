@@ -12,6 +12,13 @@ func (e ArrayType) Run() {
 
 	// > More deep details about array and slices can be found
 	// [Go Slices: usage and internals](https://go.dev/blog/slices-intro)
+	// [Arrays slices (and strings)](https://go.dev/blog/slices)
+
+	// basically a slice is a sliceHeader with length and  address of zero element
+	// type sliceHeader struct {
+	// 	Length        int
+	//  ZerothElement *byte
+	// }
 
 	// it is possible to create slice with make
 	// capacity 15 and length 10

@@ -33,6 +33,12 @@ func (s StringsType) Run() {
 	str1 := fmt.Sprintf("the number is: %s", "one")
 	fmt.Println("interpolated: ", str, str1)
 
+	// ### Access string indexes and substring
+	str999 := "my name is"
+	st := str999[0:2]
+	fmt.Println("the substring 0:2 is: ", st)
+	fmt.Println("the 0 index is ", st[0])
+
 	// ### The rune and byte types
 
 	// this is a rune
@@ -58,7 +64,7 @@ func (s StringsType) Run() {
 	// in loop string is interated as runes
 	for idx, char := range chars {
 		// char is type rune
-		fmt.Println(idx, char)
+		fmt.Println("chars emoticon: ", idx, char)
 	}
 
 	// ### Implementing Stringer

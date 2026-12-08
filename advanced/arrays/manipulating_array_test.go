@@ -205,6 +205,8 @@ func TestUsingDelete(t *testing.T) {
 }
 
 func TestUsingSubSlice(t *testing.T) {
+	// The Capacity field is equal to the length of the underlying array,
+	// minus the index in the array of the first element of the slice.
 	t.Run("should reduce cap by start index when slicing from index 1", func(t *testing.T) {
 		chars := []byte{'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i'}
 		sub := chars[1:3]
@@ -227,9 +229,9 @@ func TestUsingSubSlice(t *testing.T) {
 		}
 	})
 
-	t.Run("Should create a new underline array", func(t *testing.T) {
+	t.Run("Should create a new underlying array", func(t *testing.T) {
 		chars := []byte{'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i'}
-		// creates a new slice pointing to same underline array
+		// creates a new slice pointing to same underlying array
 		chars2 := chars
 
 		chars2[1] = 'x'
