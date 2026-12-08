@@ -8,12 +8,93 @@ import (
 )
 
 // TODO: read https://go.dev/blog/slices
-// TODO: add slices.Concat
-// TODO: add slices.Insert
-// TODO: add slices.Compact
-// TODO: add slices.Replace
-// TODO: add slices.Compare
-// TODO: add slices.Repeat
+
+func TestUsingRepeat(t *testing.T) {
+	t.Run("should repeat 3 times a slice", func(t *testing.T) {
+		nums := []int{0, 1, 2, 3, 4, 5}
+		size := len(nums)
+
+		// repeat nums two times and return a merged of both
+		nums = slices.Repeat(nums, 3)
+
+		fmt.Println("len(nums)", len(nums), size, size*3)
+
+		if size*3 != len(nums) {
+			t.Error("should be equal")
+		}
+	})
+
+	t.Run("Should instantiate values with fixed value", func(t *testing.T) {
+		nums := slices.Repeat([]byte{' '}, 20)
+
+		if len(nums) != 20 {
+			t.Error("should be equal")
+		}
+	})
+}
+
+func TestUsingCompact(t *testing.T) {
+	nums := []int{0, 1, 1, 1, 1, 1, 2, 3, 4, 5}
+	size := cap(nums)
+
+	nums = slices.Compact(nums)
+	expected := []int{0, 1, 2, 3, 4, 5}
+
+	if slices.Compare(nums, expected) != 0 {
+		t.Error("should be different")
+	}
+
+	// Keeps same capacity
+	if cap(nums) != size {
+		t.Error("should be different")
+	}
+}
+
+func TestUsingConcat(t *testing.T) {
+	nums := []int{0, 1, 2, 3, 4, 5}
+	nums2 := []int{-1, -2, -3, -4, -5}
+
+	merged := slices.Concat(nums, nums2)
+
+	fmt.Println("merged", merged, cap(merged))
+
+	if len(merged) != len(nums)+len(nums2) {
+		t.Error("should be different")
+	}
+}
+
+func TestUsingInsert(t *testing.T) {
+	nums := make([]int, 10)
+	nums = slices.Insert(nums, 1, 10)
+
+	if nums[1] != 10 {
+		t.Error("should be equal")
+	}
+}
+
+func TestUsingReplace(t *testing.T) {
+	t.Run("should replace elements", func(t *testing.T) {
+		chars := []byte{'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i'}
+
+		// range 2:3 "c" replace by x and y
+		chars = slices.Replace(chars, 2, 3, 'z', 'x')
+
+		if chars[2] != 'z' {
+			t.Error("should be equal")
+		}
+	})
+
+	t.Run("should insert element at specific place", func(t *testing.T) {
+		nums := []int{1, 2, 5}
+
+		// insert 3,4 at 2 and move elements to right
+		nums = slices.Replace(nums, 2, 2, 3, 4)
+
+		if nums[2] != 'z' {
+			t.Error("should be equal")
+		}
+	})
+}
 
 func TestUsingClone(t *testing.T) {
 	chars := []byte{'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i'}

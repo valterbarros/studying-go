@@ -1,5 +1,7 @@
 package playground
 
+// From go tour exercise https://go.dev/tour/concurrency/10
+
 import (
 	"bytes"
 	"fmt"
